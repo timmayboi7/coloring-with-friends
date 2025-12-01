@@ -27,6 +27,15 @@
 # generated files
 bin/
 gen/
+build/
+.gradle/
+
+# Gradle wrapper logs
+gradle-app.setting
+gradle/wrapper/gradle-wrapper.jar
+
+# IDE/Build cache
+**/.gradle/
 
 # Local configuration file (sdk path, etc)
 local.properties

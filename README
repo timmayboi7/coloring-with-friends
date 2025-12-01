@@ -8,26 +8,26 @@ The submodule repositories can be found at the following locations:
 
 INSTRUCTIONS
 
+  The project now builds with Gradle instead of Ant.
+
   Clone the coloring-book-android repository, or alternatively, clone
-  your fork of the coloring-book-android repository, along with its
-  submodules.
+  your fork of the coloring-book-android repository. Once the Android
+  SDK is installed and a `local.properties` file is configured with the
+  SDK path, prepare the Gradle wrapper (the binary JAR is not tracked in
+  the repository) with:
 
-  For git version 1.6.5 or higher, run:
-  
-    git clone --recursive https://github.com/byronsanchez/coloring-book-android.git
-    cd coloring-book-android
-    assets/_scripts/build.sh all
-  
-  For other versions of git, run:
-  
-    git clone https://github.com/byronsanchez/coloring-book-android.git
-    cd coloring-book-android
-    git submodule update --init
-    assets/_scripts/build.sh all
+    ./scripts/fetch-gradle-wrapper.sh
 
-  Follow the instructions in the build script carefully. Once you are
-  done with the build script, you will be all set to hack "Coloring
-  Book for Android"!
+  You can then build the application with:
+
+    ./gradlew assembleDebug
+
+  Use `./gradlew assembleRelease` when you want to produce a release
+  artifact (configure signing in `gradle.properties` or in a
+  `gradle.properties` override in your Gradle user home if needed).
+
+  Gradle will take care of resolving dependencies and placing all build
+  outputs under the `build/` directory.
 
 STRUCTURE
 
